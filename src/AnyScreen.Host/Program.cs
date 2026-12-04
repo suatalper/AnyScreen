@@ -23,9 +23,11 @@ if (options.ListDisplays)
     return;
 }
 
-var screen = options.Display == 0
-    ? Screen.PrimaryScreen
-    : options.Display <= displays.Length ? displays[options.Display - 1] : null;
+var screen = options.DisplayDevice is not null
+    ? displays.FirstOrDefault(item => string.Equals(item.DeviceName, options.DisplayDevice, StringComparison.OrdinalIgnoreCase))
+    : options.Display == 0
+        ? Screen.PrimaryScreen
+        : options.Display <= displays.Length ? displays[options.Display - 1] : null;
 if (screen is null)
     throw new ArgumentException("Display not found. Run with --list-displays to see the available numbers.");
 

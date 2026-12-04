@@ -1,5 +1,9 @@
 # İlk yansıtma prototipi
 
+## Yerel otomatik kontroller
+
+Proje kökünde `./scripts/check.ps1` çalıştır. Bu komut Windows hostu derler; H.264 kare sınırı, komut seçenekleri, MJPEG bağlantı temizliği ve yakalama/aktarım hatası kontrollerini çalıştırır; ardından bilgisayarda tek kare yakalamayı doğrular. .NET 10 SDK gerekir. Android uygulamasını, gerçek ağ aktarımını, FFmpeg kodlayıcısını veya sanal monitör sürücüsünü bu kontroller doğrulamaz.
+
 Bu sürüm Windows'un **birincil ekranını** aynı yerel ağdaki Android cihazın tarayıcısında gösterir. Henüz ikinci monitör oluşturmaz. Akış, geçici bir teknik deneme olarak JPEG karelerinden oluşur; hedef mimarideki H.264/MediaCodec ve Android uygulaması henüz uygulanmadı.
 
 ## Çalıştır
@@ -12,6 +16,8 @@ Bu sürüm Windows'un **birincil ekranını** aynı yerel ağdaki Android cihaz�
 Yalnızca bilgisayarda ekran yakalamayı kontrol etmek için `dotnet run --project src/AnyScreen.Host -- --capture-check` komutunu kullanabilirsin; görüntü dosyası kaydetmez veya ağ sunucusu açmaz.
 
 Birden çok ekran varsa önce `dotnet run --project src/AnyScreen.Host -- --list-displays` ile numaraları gör. Örneğin ikinci ekranı paylaşmak için `dotnet run --project src/AnyScreen.Host -- --display 2` çalıştır. İstersen `--fps 15`, `--width 960` ve `--port 49371` seçenekleriyle akış hızını, azami genişliği ve portu ayarlayabilirsin. Varsayılanlar birincil ekran, 10 fps, 1280 piksel ve 49370 portudur.
+
+Sanal ekran gibi sonradan eklenen ekranlarda aygıt adını seçmek için `--list-displays` çıktısındaki adı `--display-device "\\.\DISPLAYn"` olarak verebilirsin. Numara makineye göre değişeceğinden çıktıda gördüğün gerçek adı kullan. Sürücü hazırlığı: [driver/README.md](driver/README.md).
 
 Bağlanamıyorsan iki cihazın aynı ağda ve birbirine erişebilir olduğundan emin ol. Listede VPN veya sanal adaptör adresleri de görünebilir; bilgisayarın Wi-Fi/Ethernet adresini kullan. Ağın istemci yalıtımı da bağlantıyı engelleyebilir.
 

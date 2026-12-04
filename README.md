@@ -8,6 +8,8 @@ Windows JPEG yansıtma prototipi derlendi ve yerel ekran yakalama kontrolünden 
 
 ## İlk deneme
 
+Yerel derleme, protokol ve ekran yakalama kontrolleri: `./scripts/check.ps1`. Android/FFmpeg/sanal monitör doğrulaması bu komuta dahil değildir.
+
 Windows'ta .NET 10 SDK ile proje kökünde:
 
 ```powershell
@@ -24,3 +26,5 @@ Konsoldaki `http://...:49370/?token=...` adresini aynı ağdaki Android cihazın
 4. Sanal monitör karelerini aktarım hattına bağlayarak genişletme modunu oluşturma.
 
 Hedef bileşenler ve kapsam: [ARCHITECTURE.md](ARCHITECTURE.md). Teknolojiler, öğrenme hedefleri ve benzer ürünler: [TECHNOLOGIES.md](TECHNOLOGIES.md).
+
+Sanal monitör deneyi için resmi IddSample alma ve entegrasyon planı: [driver/README.md](driver/README.md). WDK ve sürücü kurulumu henüz yapılmadı.

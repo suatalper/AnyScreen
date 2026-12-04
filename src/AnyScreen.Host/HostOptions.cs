@@ -1,8 +1,9 @@
-internal sealed record HostOptions(int Display, int Port, int Fps, int Width, string? Ffmpeg, bool ListDisplays, bool CaptureCheck)
+internal sealed record HostOptions(int Display, string? DisplayDevice, int Port, int Fps, int Width, string? Ffmpeg, bool ListDisplays, bool CaptureCheck)
 {
     public static HostOptions Parse(string[] args)
     {
         var display = 0; // 0 means the primary display.
+        string? displayDevice = null;
         var port = 49370;
         var fps = 10;
         var width = 1280;
@@ -15,6 +16,13 @@ internal sealed record HostOptions(int Display, int Port, int Fps, int Width, st
             var argument = args[i];
             if (argument == "--list-displays") { listDisplays = true; continue; }
             if (argument == "--capture-check") { captureCheck = true; continue; }
+            if (argument == "--display-device")
+            {
+                if (i + 1 >= args.Length || string.IsNullOrWhiteSpace(args[i + 1]) || args[i + 1].StartsWith("--"))
+                    throw new ArgumentException("--display-device requires a device name from --list-displays.");
+                displayDevice = args[++i];
+                continue;
+            }
             if (argument == "--ffmpeg")
             {
                 if (i + 1 >= args.Length || string.IsNullOrWhiteSpace(args[i + 1]))
@@ -37,6 +45,9 @@ internal sealed record HostOptions(int Display, int Port, int Fps, int Width, st
             }
         }
 
-        return new HostOptions(display, port, fps, width, ffmpeg, listDisplays, captureCheck);
+        if (display != 0 && displayDevice is not null)
+            throw new ArgumentException("Choose either --display or --display-device.");
+
+        return new HostOptions(display, displayDevice, port, fps, width, ffmpeg, listDisplays, captureCheck);
     }
 }
