@@ -1,6 +1,8 @@
 # AnyScreen — teknoloji ve ürün araştırması
 
-> 4 Aralık 2026. Bu dosya uygulamanın mevcut durumunu değil, önerilen teknolojileri ve öğrenme planını anlatır. Repo şu anda başlangıç kaydı dışında uygulama kodu içermiyor. Mimari kararların özeti: [ARCHITECTURE.md](ARCHITECTURE.md).
+> Uygulama notu (4 Aralık 2026): JPEG prototipi derlendi. İsteğe bağlı FFmpeg H.264 göndericisi ve Kotlin MediaCodec alıcısı eklendi; FFmpeg ve Android SDK eksik olduğundan bu yol henüz doğrulanmadı.
+
+> 4 Aralık 2026. Bu belge hedef teknoloji ve öğrenme planıdır; mevcut JPEG prototipi için GETTING_STARTED.md dosyasına bak.
 
 ## 1. Teknoloji listesi ve işlevleri
 

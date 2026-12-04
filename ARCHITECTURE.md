@@ -1,6 +1,19 @@
 # AnyScreen — hedef mimari
 
-> Durum: tasarım kararı, henüz uygulama kodu yok. Kapsam: Windows 10/11 bilgisayar → Android tablet/telefon, aynı yerel ağ. Güncelleme: 4 Aralık 2026.
+## Mevcut prototipin kod sınırları
+
+| Sorumluluk | Kod | Sonraki aşamada değişecek parça |
+| --- | --- | --- |
+| Kare kaynağı | `Capture/IFrameSource.cs`, `DesktopFrameSource.cs` | Sanal monitör kareleri için ikinci kaynak |
+| Kareyi sıkıştırma | `Encoding/JpegFrameEncoder.cs`, `Streaming/H264StreamService.cs` (FFmpeg) | Yerel Media Foundation kodlayıcısı veya donanım kodlayıcı |
+| Ağ yayını | `Streaming/MjpegStreamService.cs`, `H264StreamService.cs` | Gecikme ve güvenlik ölçümlerine göre iletim |
+| Sunucu ve oturum bağlantısı | `Program.cs`, `HostOptions.cs` | Eşleştirme arayüzü ve cihaz yönetimi |
+
+`IFrameSource.CaptureFrame()` bir `Bitmap` döndürür; çağıran taraf her kareyi kullanımdan sonra serbest bırakır. Bu, prototipin basit arayüzüdür. IddCx swapchain yüzeylerini sonraki aşamada buraya kopyalamadan bağlayabilmek için kare temsili yeniden değerlendirilecektir.
+
+> Uygulama notu (4 Aralık 2026): JPEG tarayıcı prototipi ve isteğe bağlı FFmpeg H.264 / Kotlin MediaCodec denemesi kodlandı. H.264 yolu ve Android istemcisi henüz derlenip gerçek cihazda doğrulanmadı. IddCx sürücüsü henüz yok.
+
+> Durum: Windows JPEG göndericisi derlenip ekran yakalama kontrolünden geçti; H.264 gönderici ve Android alıcı kaynak kodu hazır ama uçtan uca doğrulanmadı.
 
 ## Ürün davranışı
 
